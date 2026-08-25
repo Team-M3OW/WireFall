@@ -81,6 +81,31 @@ services:
     networks:
       - default
 
+  airflow:
+    image: apache/airflow:2.7.2-python3.11
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__DAGS_FOLDER=/opt/airflow/dags
+      - MONGO_URI=mongodb://mongo:27017/waf_db
+      - REDIS_URL=redis://redis:6379
+      - API_BASE_URL=http://wirefall-api:8001
+      - PYTHONPATH=/app
+    volumes:
+      - ./pipelines/dags:/opt/airflow/dags
+      - ./model/checkpoints:/app/model/checkpoints
+      - ./inference:/app/inference
+      - ./api:/app/api
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      wirefall-api:
+        condition: service_started
+
 volumes:
   redis_data:
   mongo_data:

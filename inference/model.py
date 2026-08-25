@@ -16,10 +16,11 @@ class AnomalyModel:
         self.train_stats = None
         self.loaded = False
 
-    def load(self):
+    def load(self, checkpoint_path: str = None):
         try:
-            self.tokenizer = DistilBertTokenizer.from_pretrained(settings.model_path)
-            self.model = DistilBertForMaskedLM.from_pretrained(settings.model_path)
+            target_path = checkpoint_path or settings.model_path
+            self.tokenizer = DistilBertTokenizer.from_pretrained(target_path)
+            self.model = DistilBertForMaskedLM.from_pretrained(target_path)
             if len(self.tokenizer) != self.model.config.vocab_size:
                 self.model.resize_token_embeddings(len(self.tokenizer))
             self.model.to(self.device)
@@ -29,9 +30,10 @@ class AnomalyModel:
             self.iforest = joblib.load(settings.iforest_path)
             train_data = np.load(settings.train_features_path, allow_pickle=True).item()
             self.train_stats = {
-                "mean_error": train_data["errors"].mean(),
-                "std_error": train_data["errors"].std(),
-                "threshold_percentile": np.percentile(train_data["errors"], 95),
+                "mean_error": float(train_data["errors"].mean()),
+                "std_error": float(train_data["errors"].std()),
+                "threshold_percentile": float(np.percentile(train_data["errors"], 95)),
+                "active_model_path": target_path,
             }
             self.loaded = True
             return True

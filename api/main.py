@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.config import settings
-from api.routes import analyze, health, logs, modes, pass_request, rules, simulate, ws
+from api.routes import admin, analyze, health, logs, modes, pass_request, rules, simulate, ws
 from api.services.database import close_mongo, connect_mongo
 from api.services.redis_client import close_redis, connect_redis
 from inference.model import model_instance
@@ -44,6 +44,7 @@ async def shutdown():
     logging.info("WireFall services shut down.")
 
 
+app.include_router(admin.router)
 app.include_router(analyze.router)
 app.include_router(health.router)
 app.include_router(logs.router)
