@@ -104,6 +104,9 @@
                 <a href="index.html" class="px-4 py-2 rounded-lg text-xs font-bold bg-brand-500 text-white shadow-lg shadow-brand-500/30 flex items-center gap-2">
                     <i class="fas fa-rocket"></i> Home
                 </a>
+                <a href="#news" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2">
+                    <i class="fas fa-newspaper"></i> News
+                </a>
                 <a href="dashboard.html" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2">
                     <i class="fas fa-chart-line"></i> SOC Radar Console
                 </a>
@@ -305,6 +308,64 @@
                 </p>
             </div>
         </div>
+
+        <!-- News & Updates -->
+        <section id="news" class="mt-24">
+            <div class="text-center space-y-4 mb-12">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-500 text-xs font-bold">
+                    <i class="fas fa-newspaper"></i> Changelog
+                </span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Latest News &amp; Updates</h2>
+                <p class="text-sm text-slate-400 max-w-2xl mx-auto">New engine releases, security patches, and platform milestones from the WireFall team.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <article class="glass-card p-8 rounded-3xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="text-right space-y-1">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Feature</span>
+                        <div class="text-xs font-mono text-slate-500">Aug 25, 2026</div>
+                    </div>
+                </div>
+                <h3 class="text-xl font-extrabold text-white">Autonomous MLOps Pipeline: Drift Detection &amp; Zero-Downtime Retraining</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Airflow monitors production reconstruction-loss distributions with PSI and KS tests, retrains the DistilBERT model when drift is detected, and hot-swaps the new weights into the live API through the admin webhook with zero downtime.
+                </p>
+            </article>
+            <article class="glass-card p-8 rounded-3xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/30 text-brand-500 flex items-center justify-center text-2xl">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <div class="text-right space-y-1">
+                        <span class="px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-500 text-[10px] font-bold uppercase tracking-wider">Release</span>
+                        <div class="text-xs font-mono text-slate-500">Aug 13, 2026</div>
+                    </div>
+                </div>
+                <h3 class="text-xl font-extrabold text-white">Live IP Rate Limiting Engine at the Edge</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    OpenResty throttles abusive clients with per-IP sliding-window counters in Redis and returns branded 429 responses. Thresholds are tunable at runtime via <span class="text-brand-500 font-bold font-mono">/set-ratelimit/&lt;max_reqs&gt;</span>.
+                </p>
+            </article>
+            <article class="glass-card p-8 rounded-3xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-2xl">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <div class="text-right space-y-1">
+                        <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-[10px] font-bold uppercase tracking-wider">Stability</span>
+                        <div class="text-xs font-mono text-slate-500">Aug 13, 2026</div>
+                    </div>
+                </div>
+                <h3 class="text-xl font-extrabold text-white">Edge Reliability Patches</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Fixed Docker internal DNS resolution in the nginx layer and hardened Redis counter casting in the rate-limit comparison path.
+                </p>
+            </article>
+            </div>
+        </section>
 
     </main>
 

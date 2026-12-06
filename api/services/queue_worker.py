@@ -65,19 +65,21 @@ async def process_event(event_data: dict):
         doc["_id"] = str(result.inserted_id)
 
         # Broadcast via WebSocket gateway
-        await manager.broadcast({
-            "_id": doc["_id"],
-            "tenant_id": tenant_id,
-            "timestamp": timestamp.isoformat(),
-            "method": request_data.get("method"),
-            "path": request_data.get("path"),
-            "request_body": request_data.get("request_body"),
-            "action_taken": doc["action_taken"],
-            "is_malicious": is_malicious,
-            "reconstruction_loss": float(rec_error),
-            "perplexity": float(perplexity),
-            "auto_learned_rule": new_rule,
-        })
+        await manager.broadcast(
+            {
+                "_id": doc["_id"],
+                "tenant_id": tenant_id,
+                "timestamp": timestamp.isoformat(),
+                "method": request_data.get("method"),
+                "path": request_data.get("path"),
+                "request_body": request_data.get("request_body"),
+                "action_taken": doc["action_taken"],
+                "is_malicious": is_malicious,
+                "reconstruction_loss": float(rec_error),
+                "perplexity": float(perplexity),
+                "auto_learned_rule": new_rule,
+            }
+        )
         logging.info(f"Processed request for tenant={tenant_id} | action={doc['action_taken']}")
 
 
