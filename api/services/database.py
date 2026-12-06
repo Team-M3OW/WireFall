@@ -7,7 +7,9 @@ mongo_client: MongoClient | None = None
 
 def connect_mongo():
     global mongo_client
-    import logging, os
+    import logging
+    import os
+
     mongo_uri = os.getenv("MONGO_URI") or settings.mongo_uri
     if not mongo_uri:
         return None

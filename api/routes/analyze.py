@@ -1,5 +1,6 @@
 import re
 from datetime import datetime
+
 from fastapi import APIRouter, HTTPException
 
 from api.models.schemas import RequestData
@@ -13,6 +14,7 @@ from inference.rule_generator import generate_rule_from_payload
 
 router = APIRouter()
 
+
 @router.get("/analyze")
 async def analyze_info():
     return {
@@ -22,6 +24,7 @@ async def analyze_info():
         "usage": "Send POST request with JSON payload containing method, path, protocol, request_body.",
     }
 
+
 @router.post("/analyze")
 async def analyze(request_data: RequestData):
     if not model_instance.loaded:
@@ -30,10 +33,12 @@ async def analyze(request_data: RequestData):
     r = get_redis()
     if r is None:
         from api.services.redis_client import connect_redis
+
         r = connect_redis()
 
     payload = request_data.request_body or request_data.path
     import logging
+
     logging.info(f"ANALYZE PAYLOAD: '{payload}' (Redis client: {r})")
     matched_existing_rule = None
 
@@ -44,6 +49,7 @@ async def analyze(request_data: RequestData):
                 matched_existing_rule = "Exact Stage 1 Redis Fast-Path Rule"
         except Exception as e:
             import logging
+
             logging.error(f"Redis sismember error: {e}")
 
         if not matched_existing_rule:
@@ -117,7 +123,7 @@ async def analyze(request_data: RequestData):
             "analysis": {
                 "is_malicious": is_malicious,
                 "reconstruction_loss": rec_error,
-                "perplexity": perplexity if 'perplexity' in locals() else 0.0,
+                "perplexity": perplexity if "perplexity" in locals() else 0.0,
             },
             "action_taken": action_taken,
             "auto_learned_rule": new_rule,
@@ -149,4 +155,3 @@ async def set_ratelimit(max_reqs: int):
         r.set("waf:config:ratelimit_max", str(max_reqs))
         return {"status": "success", "ratelimit_max": max_reqs}
     return {"status": "error", "message": "Redis unavailable"}
-

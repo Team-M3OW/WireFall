@@ -1,5 +1,6 @@
 import logging
 import re
+
 from transformers import pipeline
 
 _llm_pipe = None
@@ -39,8 +40,10 @@ def generate_rule_from_payload(payload: str) -> str | None:
         if "Qwen" in _model_name:
             prompt = (
                 f"<|im_start|>system\n"
-                f"You are a WAF security engine. Generate a precise Python regex block rule for the given attack payload. "
-                f"Output ONLY the raw regex pattern string starting with (?i). Do not output markdown, quotes, or explanations.<|im_end|>\n"
+                f"You are a WAF security engine. "
+                f"Generate a precise Python regex block rule for the given attack payload. "
+                f"Output ONLY the raw regex pattern string starting with (?i). "
+                f"Do not output markdown, quotes, or explanations.<|im_end|>\n"
                 f"<|im_start|>user\nPayload: {payload[:200]}<|im_end|>\n"
                 f"<|im_start|>assistant\n"
             )

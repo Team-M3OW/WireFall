@@ -1,5 +1,5 @@
 import logging
-from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
@@ -12,7 +12,7 @@ router = APIRouter(prefix="/admin", tags=["Admin & MLOps"])
 
 
 class ReloadModelRequest(BaseModel):
-    checkpoint_path: Optional[str] = None
+    checkpoint_path: str | None = None
 
 
 @router.get("/model-info")
@@ -30,12 +30,10 @@ async def reload_model(payload: ReloadModelRequest):
     """Hot-reload model weights in-memory with zero service downtime."""
     target_path = payload.checkpoint_path
     logger.info(f"Admin request to reload model from: {target_path or 'default settings'}")
-    
+
     success = model_instance.load(target_path)
     if not success:
-        raise HTTPException(
-            status_code=500, detail=f"Failed to load checkpoint from {target_path}"
-        )
+        raise HTTPException(status_code=500, detail=f"Failed to load checkpoint from {target_path}")
 
     return {
         "status": "success",
@@ -52,10 +50,15 @@ async def check_drift():
     if db is None:
         raise HTTPException(status_code=503, detail="MongoDB not connected")
 
-    cursor = db["logs"].find(
-        {"reconstruction_error": {"$exists": True}},
-        {"reconstruction_error": 1, "_id": 0},
-    ).sort("timestamp", -1).limit(500)
+    cursor = (
+        db["logs"]
+        .find(
+            {"reconstruction_error": {"$exists": True}},
+            {"reconstruction_error": 1, "_id": 0},
+        )
+        .sort("timestamp", -1)
+        .limit(500)
+    )
 
     recent_errors = [doc["reconstruction_error"] for doc in cursor if "reconstruction_error" in doc]
 

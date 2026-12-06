@@ -16,7 +16,7 @@ class AnomalyModel:
         self.train_stats = None
         self.loaded = False
 
-    def load(self, checkpoint_path: str = None):
+    def load(self, checkpoint_path: str | None = None):
         try:
             target_path = checkpoint_path or settings.model_path
             self.tokenizer = DistilBertTokenizer.from_pretrained(target_path)
